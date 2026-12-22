@@ -18,4 +18,4 @@ RUN set -eux; \
     printf "\n# Added for pg_cron\ncron.database_name = 'postgres'\n" >> "$conf_sample"
 
 # Copy nuq.sql so it is executed as part of the initdb sequence
-COPY nuq.sql /docker-entrypoint-initdb.d/010-nuq.sql
+COPY --chmod=0644 nuq.sql /docker-entrypoint-initdb.d/010-nuq.sql
